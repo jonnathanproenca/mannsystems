@@ -1,18 +1,25 @@
-/* Pilha diagonal de cards: troca automática, pausa no hover/foco e
-   traz para a frente o card clicado. O card da frente segue o link normalmente. */
+/* Pilha diagonal de cards: troca automática a cada 5 s, setas, botão pausar,
+   pausa no hover/foco e traz para a frente o card clicado. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var stacks = document.querySelectorAll('[data-stack]');
+  var INTERVAL = 5000;
 
-  stacks.forEach(function (stack) {
+  document.querySelectorAll('[data-stack]').forEach(function (stack) {
     var sel = stack.getAttribute('data-stack-items') || '.pa-slide';
     var slides = Array.prototype.slice.call(stack.querySelectorAll(sel));
+    var n = slides.length;
+    if (n < 2) return;
+
     var dotsWrap = stack.querySelector('.pa-dots');
+    var prev = stack.querySelector('.pa-prev');
+    var next = stack.querySelector('.pa-next');
+    var toggle = stack.querySelector('.pa-toggle');
     var dots = [];
     var active = 0;
     var timer = null;
-    var n = slides.length;
-    if (n < 2) return;
+    var manualPause = reduce;
+    var hovering = false;
+    var focusing = false;
 
     slides.forEach(function () {
       if (dotsWrap) { var d = document.createElement('i'); dotsWrap.appendChild(d); dots.push(d); }
@@ -26,23 +33,41 @@
       dots.forEach(function (d, i) { d.className = i === active ? 'on' : ''; });
     }
 
-    function goTo(i) { active = i; render(); }
-    function next() { goTo((active + 1) % n); }
+    function goTo(i) { active = (i + n) % n; render(); }
+    function step(d) { goTo(active + d); }
 
-    function start() { if (!reduce && !timer) timer = setInterval(next, 4200); }
-    function stop() { clearInterval(timer); timer = null; }
+    function shouldRun() { return !reduce && !manualPause && !hovering && !focusing; }
+    function sync() {
+      clearInterval(timer);
+      timer = null;
+      if (shouldRun()) timer = setInterval(function () { step(1); }, INTERVAL);
+    }
 
     slides.forEach(function (s, i) {
       s.addEventListener('click', function (e) {
-        if (i !== active) { e.preventDefault(); goTo(i); }
+        if (i !== active) { e.preventDefault(); goTo(i); sync(); }
       });
     });
-    stack.addEventListener('mouseenter', stop);
-    stack.addEventListener('mouseleave', start);
-    stack.addEventListener('focusin', stop);
-    stack.addEventListener('focusout', start);
+
+    if (prev) prev.addEventListener('click', function () { step(-1); sync(); });
+    if (next) next.addEventListener('click', function () { step(1); sync(); });
+
+    if (toggle) {
+      var label = function () {
+        toggle.setAttribute('aria-pressed', String(manualPause));
+        toggle.textContent = manualPause ? 'Retomar' : 'Pausar';
+        toggle.setAttribute('aria-label', manualPause ? 'Retomar troca automática' : 'Pausar troca automática');
+      };
+      toggle.addEventListener('click', function () { manualPause = !manualPause; label(); sync(); });
+      label();
+    }
+
+    stack.addEventListener('mouseenter', function () { hovering = true; sync(); });
+    stack.addEventListener('mouseleave', function () { hovering = false; sync(); });
+    stack.addEventListener('focusin', function () { focusing = true; sync(); });
+    stack.addEventListener('focusout', function () { focusing = false; sync(); });
 
     render();
-    start();
+    sync();
   });
 })();
