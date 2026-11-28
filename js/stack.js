@@ -5,7 +5,8 @@
   var stacks = document.querySelectorAll('[data-stack]');
 
   stacks.forEach(function (stack) {
-    var slides = Array.prototype.slice.call(stack.querySelectorAll('.pa-slide'));
+    var sel = stack.getAttribute('data-stack-items') || '.pa-slide';
+    var slides = Array.prototype.slice.call(stack.querySelectorAll(sel));
     var dotsWrap = stack.querySelector('.pa-dots');
     var dots = [];
     var active = 0;
