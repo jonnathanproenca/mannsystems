@@ -55,8 +55,9 @@
     if (toggle) {
       var label = function () {
         toggle.setAttribute('aria-pressed', String(manualPause));
-        toggle.textContent = manualPause ? 'Retomar' : 'Pausar';
+        toggle.classList.toggle('is-paused', manualPause);
         toggle.setAttribute('aria-label', manualPause ? 'Retomar troca automática' : 'Pausar troca automática');
+        toggle.setAttribute('title', manualPause ? 'Retomar troca automática' : 'Pausar troca automática');
       };
       toggle.addEventListener('click', function () { manualPause = !manualPause; label(); sync(); });
       label();
