@@ -43,9 +43,28 @@
   <link rel="stylesheet" href="css/glass.css">
   <link rel="stylesheet" href="css/pesqapp.css">
   <style>
-    /* Galeria do Mann Store: todos os cards com o mesmo tamanho, imagem contida no quadro */
-    #gal button{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:#0b1448}
-    #gal img{width:100%;height:100%;object-fit:contain}
+    /* Carrossel da galeria do Mann Store */
+    .mg{position:relative;margin-top:8px}
+    .mg-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+    .mg-pause{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+    .mg-pause:hover,.mg-pause:focus-visible{background:#FD9644;border-color:#FD9644;color:#050920}
+    .mg-pause svg{width:16px;height:16px;fill:currentColor}
+    .mg-pause svg[hidden]{display:none!important}
+    .mg-wrap{position:relative}
+    #gal{position:relative;grid-auto-columns:min(78%,560px);scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    #gal::-webkit-scrollbar{display:none}
+    #gal.arrastando{cursor:grabbing;scroll-snap-type:none}
+    #gal button{flex:none;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:#0b1448;cursor:pointer;-webkit-user-drag:none}
+    #gal img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+    .mg-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,16,40,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+    .mg-arrow:hover,.mg-arrow:focus-visible{background:#FD9644;border-color:#FD9644;color:#050920}
+    .mg-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .mg-prev{left:6px}.mg-next{right:6px}
+    .mg-dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+    .mg-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
+    .mg-dots button[aria-current="true"]{background:#FD9644;transform:scale(1.25)}
+    @media (max-width:600px){.mg-arrow{width:36px;height:36px}.mg-prev{left:2px}.mg-next{right:2px}}
+    @media (prefers-reduced-motion:reduce){#gal{scroll-behavior:auto}}
   </style>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mann Store", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Loja online com vitrine, sacola, Pix e cartão, e área interna para pedidos, catálogo, estoque, banners, relatórios e clientes.", "url": "https://jonnathanproenca.github.io/mannsystems/mannstore.html", "image": "https://jonnathanproenca.github.io/mannsystems/images/mannstore/og-mannstore.jpg", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "Mann Systems Consulting", "url": "https://jonnathanproenca.github.io/mannsystems/"}}</script>
@@ -130,7 +149,15 @@
           <h2>Como a loja e a área interna aparecem.</h2>
           <p>Imagens do ambiente de teste, com dados fictícios. Toque para ampliar.</p>
         </header>
-        <div class="pa-gal" id="gal"><button type="button" data-full="images/mannstore/tela-vitrine.webp" data-alt="Vitrine da loja no computador, em modo demonstração"><img src="images/mannstore/tela-vitrine.webp" alt="Vitrine da loja no computador, em modo demonstração" width="800" height="497" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-produto.webp" data-alt="Página de produto, com seletor de tamanho e de cor"><img src="images/mannstore/tela-produto.webp" alt="Página de produto, com seletor de tamanho e de cor" width="800" height="528" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-pedidos.webp" data-alt="Quadro de pedidos por etapa, com filtros e período"><img src="images/mannstore/tela-pedidos.webp" alt="Quadro de pedidos por etapa, com filtros e período" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-pedidos-celular.webp" data-alt="Pedidos no celular, com etapas em faixa que rola"><img src="images/mannstore/tela-pedidos-celular.webp" alt="Pedidos no celular, com etapas em faixa que rola" width="375" height="812" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-catalogo.webp" data-alt="Catálogo com fotos, preço, variações e situação"><img src="images/mannstore/tela-catalogo.webp" alt="Catálogo com fotos, preço, variações e situação" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-produto-edicao.webp" data-alt="Edição de produto, com fotos e variações"><img src="images/mannstore/tela-produto-edicao.webp" alt="Edição de produto, com fotos e variações" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-estoque.webp" data-alt="Estoque com lista de reposição e ajuste de saldo"><img src="images/mannstore/tela-estoque.webp" alt="Estoque com lista de reposição e ajuste de saldo" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-banners.webp" data-alt="Cadastro de banners, com recorte para computador e celular"><img src="images/mannstore/tela-banners.webp" alt="Cadastro de banners, com recorte para computador e celular" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-cores.webp" data-alt="Cores da loja, com prévia ao lado"><img src="images/mannstore/tela-cores.webp" alt="Cores da loja, com prévia ao lado" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-entrega.webp" data-alt="Entrega e pagamento, com frete e retirada"><img src="images/mannstore/tela-entrega.webp" alt="Entrega e pagamento, com frete e retirada" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-relatorios.webp" data-alt="Relatórios de vendas, com faturamento por dia"><img src="images/mannstore/tela-relatorios.webp" alt="Relatórios de vendas, com faturamento por dia" width="800" height="509" loading="lazy"></button></div>
+        <div class="mg" id="mg">
+          <div class="mg-top"><button type="button" class="mg-pause" aria-pressed="false" aria-label="Pausar troca automática" title="Pausar troca automática"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5l12 7-12 7z"/></svg></button></div>
+          <div class="mg-wrap">
+            <button type="button" class="mg-arrow mg-prev" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div class="pa-gal" id="gal"><button type="button" data-full="images/mannstore/tela-vitrine.webp" data-alt="Vitrine da loja no computador, em modo demonstração"><img src="images/mannstore/tela-vitrine.webp" alt="Vitrine da loja no computador, em modo demonstração" width="800" height="497" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-produto.webp" data-alt="Página de produto, com seletor de tamanho e de cor"><img src="images/mannstore/tela-produto.webp" alt="Página de produto, com seletor de tamanho e de cor" width="800" height="528" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-pedidos.webp" data-alt="Quadro de pedidos por etapa, com filtros e período"><img src="images/mannstore/tela-pedidos.webp" alt="Quadro de pedidos por etapa, com filtros e período" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-pedidos-celular.webp" data-alt="Pedidos no celular, com etapas em faixa que rola"><img src="images/mannstore/tela-pedidos-celular.webp" alt="Pedidos no celular, com etapas em faixa que rola" width="375" height="812" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-catalogo.webp" data-alt="Catálogo com fotos, preço, variações e situação"><img src="images/mannstore/tela-catalogo.webp" alt="Catálogo com fotos, preço, variações e situação" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-produto-edicao.webp" data-alt="Edição de produto, com fotos e variações"><img src="images/mannstore/tela-produto-edicao.webp" alt="Edição de produto, com fotos e variações" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-estoque.webp" data-alt="Estoque com lista de reposição e ajuste de saldo"><img src="images/mannstore/tela-estoque.webp" alt="Estoque com lista de reposição e ajuste de saldo" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-banners.webp" data-alt="Cadastro de banners, com recorte para computador e celular"><img src="images/mannstore/tela-banners.webp" alt="Cadastro de banners, com recorte para computador e celular" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-cores.webp" data-alt="Cores da loja, com prévia ao lado"><img src="images/mannstore/tela-cores.webp" alt="Cores da loja, com prévia ao lado" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-entrega.webp" data-alt="Entrega e pagamento, com frete e retirada"><img src="images/mannstore/tela-entrega.webp" alt="Entrega e pagamento, com frete e retirada" width="800" height="509" loading="lazy"></button><button type="button" data-full="images/mannstore/tela-relatorios.webp" data-alt="Relatórios de vendas, com faturamento por dia"><img src="images/mannstore/tela-relatorios.webp" alt="Relatórios de vendas, com faturamento por dia" width="800" height="509" loading="lazy"></button></div>
+            <button type="button" class="mg-arrow mg-next" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+          <div class="mg-dots" role="group" aria-label="Escolher tela"></div>
+        </div>
       </div>
     </section>
 
@@ -208,5 +235,72 @@
   <script src="js/config.js"></script>
   <script src="js/consent.js"></script>
   <script src="js/pesqapp.js"></script>
+  <script>
+  (function () {
+    var gal = document.getElementById('gal'), mg = document.getElementById('mg');
+    var dotsWrap = mg.querySelector('.mg-dots'), pause = mg.querySelector('.mg-pause');
+    var prev = mg.querySelector('.mg-prev'), next = mg.querySelector('.mg-next');
+    var slides = [].slice.call(gal.children), n = slides.length, idx = 0, timer = null, paused = false;
+    var reduzir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = slides.map(function (_, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir para a tela ' + (i + 1));
+      b.addEventListener('click', function () { ir(i, true); }); dotsWrap.appendChild(b); return b;
+    });
+    function marcar() { dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); }); }
+    function ir(i, manual) {
+      idx = (i + n) % n; gal.scrollTo({ left: slides[idx].offsetLeft, behavior: reduzir ? 'auto' : 'smooth' }); marcar();
+      if (manual) reiniciar();
+    }
+    function tick() { if (!paused && !gal.classList.contains('arrastando')) ir(idx + 1, false); }
+    function iniciar() { if (!timer) timer = setInterval(tick, 4500); }
+    function parar() { clearInterval(timer); timer = null; }
+    function reiniciar() { if (!paused) { parar(); iniciar(); } }
+    function atualizarPausa() {
+      pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pause.setAttribute('aria-label', paused ? 'Retomar troca automática' : 'Pausar troca automática');
+      pause.title = pause.getAttribute('aria-label');
+      pause.querySelector('.ic-pause').hidden = paused; pause.querySelector('.ic-play').hidden = !paused;
+    }
+    pause.addEventListener('click', function () { paused = !paused; atualizarPausa(); if (paused) parar(); else iniciar(); });
+    prev.addEventListener('click', function () { ir(idx - 1, true); });
+    next.addEventListener('click', function () { ir(idx + 1, true); });
+    gal.addEventListener('scroll', function () {
+      if (gal.classList.contains('arrastando')) return;
+      var w = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : gal.clientWidth;
+      var i = Math.round(gal.scrollLeft / w); if (i !== idx && i >= 0 && i < n) { idx = i; marcar(); }
+    }, { passive: true });
+
+    /* arrastar com o mouse */
+    var x0 = 0, s0 = 0, arrastou = false, ativo = false;
+    gal.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      ativo = true; arrastou = false; x0 = e.clientX; s0 = gal.scrollLeft; parar();
+    });
+    gal.addEventListener('pointermove', function (e) {
+      if (!ativo) return; var dx = e.clientX - x0;
+      if (!arrastou && Math.abs(dx) > 6) { arrastou = true; gal.classList.add('arrastando'); gal.setPointerCapture(e.pointerId); }
+      if (arrastou) gal.scrollLeft = s0 - dx;
+    });
+    function soltar() {
+      if (!ativo) return; ativo = false;
+      if (arrastou) {
+        gal.classList.remove('arrastando');
+        var w = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : gal.clientWidth;
+        ir(Math.round(gal.scrollLeft / w), false);
+        setTimeout(function () { arrastou = false; }, 0);
+      }
+      reiniciar();
+    }
+    gal.addEventListener('pointerup', soltar);
+    gal.addEventListener('pointercancel', soltar);
+    gal.addEventListener('pointerleave', function () { if (ativo && !arrastou) { ativo = false; reiniciar(); } });
+    /* clique depois de arrastar não abre a ampliação */
+    gal.addEventListener('click', function (e) { if (arrastou) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    gal.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    atualizarPausa(); marcar();
+    if (reduzir) { paused = true; atualizarPausa(); } else iniciar();
+  })();
+  </script>
 </body>
 </html>
