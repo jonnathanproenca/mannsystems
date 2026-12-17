@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Giacomelli;Jonnathan Proença de Lemos;;;
+FN:Jonnathan Proença de Lemos Giacomelli
+ORG:Mann Systems Consulting
+TEL;TYPE=CELL,VOICE;TYPE=pref:+5511960817141
+EMAIL;TYPE=INTERNET:jonnathan-lemos@hotmail.com
+URL:https://www.mannsystems.com.br
+ADR;TYPE=WORK:;;Rua Manuel Leiroz, 304, Sala 64B;São Paulo;SP;;Brasil
+NOTE:Mann Systems Consulting - consultoria de TI em São Paulo
+END:VCARD
