@@ -215,3 +215,16 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
   .nav-actions .btn-wa svg{width:20px;height:20px}
   .brand span{font-size:.98rem}
 }
+
+/* ===== desempenho no celular ===== */
+/* o blur de fundo é recalculado a cada rolagem; no celular ele pesa mais que o resto.
+   Troca por fundos mais opacos e deixa os orbes estáticos. */
+@media (max-width:860px){
+  :root{
+    --blur:none;
+    --glass:linear-gradient(145deg,rgba(30,44,112,.86),rgba(12,18,56,.86));
+    --glass-strong:linear-gradient(145deg,rgba(40,58,130,.92),rgba(14,22,70,.92));
+  }
+  .orbs i{animation:none!important;filter:blur(50px)}
+  .nav-in,.menu,.totop,.wa-fab,.cookie{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
