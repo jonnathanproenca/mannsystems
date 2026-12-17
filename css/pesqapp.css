@@ -155,4 +155,12 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;padding:2px 7px;bor
   .prod-stack .pa-next{justify-self:end}
   .prod-stack .pa-ctrl{margin-top:26px}
   .prod-stack .pa-ctrl{padding:0 56px}
+  .prod-stack > .pa-card:not([data-pos="0"]){visibility:hidden;opacity:0}
+}
+
+/* comparativo ChamaPró: cabe na tela sem rolagem lateral */
+@media (max-width:620px){
+  .cmp-tab{min-width:0!important;font-size:13px!important;table-layout:fixed;width:100%!important}
+  .cmp-tab th,.cmp-tab td{padding:10px 6px!important}
+  .cmp-tab td:first-child{width:34%}
 }
