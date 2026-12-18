@@ -71,6 +71,16 @@
     @media (prefers-reduced-motion:reduce){#gal{scroll-behavior:auto}}
     #gal button{aspect-ratio:4/5}
     #gal img{object-fit:contain;background:#0b1448}
+    .pa-plano-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
+    .pa-plano-preco{margin:0;font-family:var(--f-display,inherit);font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1}
+    .pa-plano-preco span{font-size:16px;font-weight:500}
+    .pa-plano-nota{margin:0;color:var(--muted,#aab);font-size:.95rem;max-width:30ch}
+    .pa-grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}
+    .pa-grupo{padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+    .pa-grupo h4{margin:0 0 10px;font-size:1rem}
+    .pa-grupo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .pa-grupo li{display:flex;gap:8px;font-size:.95rem;line-height:1.35}
+    .pa-grupo li::before{content:"✓";color:#FD9644;font-weight:700}
   </style>
 </head>
 <body>
@@ -186,27 +196,36 @@
           <h2>Uma mensalidade, com tudo o que está aqui.</h2>
           <p>Sem escolher pacote: o que está listado abaixo vem no mesmo plano.</p>
         </header>
-        <div class="pa-glass reveal pa-preco" style="padding:clamp(20px,3vw,32px);max-width:720px;margin:0 auto">
-          <p style="margin:0;font-family:var(--f-display,inherit);font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1">R$ 49,90<span style="font-size:16px;font-weight:500"> / mês</span></p>
-          <p class="muted" style="margin:10px 0 18px">Recursos incluídos:</p>
-          <ul class="pa-incl" style="columns:2;column-gap:24px;margin:0;padding-left:0;list-style:none">
-            <li>Link de agendamento próprio</li>
-            <li>Agenda por profissional</li>
-            <li>Confirmação e lembretes pelo WhatsApp</li>
-            <li>Clientes, ficha e histórico</li>
-            <li>Aniversariantes e campanhas</li>
-            <li>Fidelidade e assinaturas</li>
-            <li>Pacotes de serviços</li>
-            <li>Cupons e indicação</li>
-            <li>Lista de espera</li>
-            <li>Avaliações dos clientes</li>
-            <li>Financeiro com repasse aos profissionais</li>
-            <li>Estoque com baixa automática</li>
-            <li>Controle de equipamentos e manutenção</li>
-            <li>Dashboard e meta do mês</li>
-            <li>Mais de uma unidade</li>
-          </ul>
-          <div class="pa-cta" style="margin-top:22px">
+        <div class="pa-glass reveal pa-preco pa-plano">
+          <div class="pa-plano-top">
+            <p class="pa-plano-preco">R$ 49,90<span> / mês</span></p>
+            <p class="pa-plano-nota">Sem pacotes. Tudo abaixo vem no mesmo plano.</p>
+          </div>
+          <div class="pa-grupos">
+            <div class="pa-grupo"><h4>Agendamento</h4><ul>
+              <li>Link de agendamento próprio</li>
+              <li>Agenda por profissional</li>
+              <li>Confirmação e lembretes no WhatsApp</li>
+            </ul></div>
+            <div class="pa-grupo"><h4>Clientes</h4><ul>
+              <li>Ficha e histórico</li>
+              <li>Aniversariantes e campanhas</li>
+              <li>Fidelidade e assinaturas</li>
+              <li>Cupons e indicação</li>
+              <li>Lista de espera e avaliações</li>
+            </ul></div>
+            <div class="pa-grupo"><h4>Operação</h4><ul>
+              <li>Pacotes de serviços</li>
+              <li>Estoque com baixa automática</li>
+              <li>Equipamentos e manutenção</li>
+            </ul></div>
+            <div class="pa-grupo"><h4>Gestão</h4><ul>
+              <li>Financeiro com repasse aos profissionais</li>
+              <li>Dashboard e meta do mês</li>
+              <li>Mais de uma unidade</li>
+            </ul></div>
+          </div>
+          <div class="pa-cta">
             <a class="btn btn-wa" href="https://api.whatsapp.com/send/?phone=5511960817141&amp;text=Ol%C3%A1%2C%20vi%20o%20ChamaPr%C3%B3%20no%20site%20da%20Mann%20Systems%20e%20quero%20começar." target="_blank" rel="noopener">Quero começar</a>
           </div>
         </div>
