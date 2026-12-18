@@ -83,6 +83,14 @@
     .pa-grupo li{display:flex;gap:8px;font-size:.95rem;line-height:1.35;color:#e4e9f7}
     .pa-grupo li::before{content:"✓";color:#FD9644;font-weight:700}
     .pa-plano-obs{margin:14px 0 0;font-size:.85rem;color:#c9d2ea;line-height:1.4}
+    .pa-sim{margin-top:20px;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(5,9,32,.62)}
+    .pa-sim-t{margin:0 0 10px;font-weight:700;color:#fff}
+    .pa-sim-l{display:block;color:#e4e9f7;font-size:.95rem}
+    .pa-sim input[type=range]{width:100%;margin:8px 0 12px;accent-color:#FD9644}
+    .pa-sim-msgs{margin:0 0 12px;padding-left:18px;color:#e4e9f7;font-size:.9rem;line-height:1.5}
+    .pa-sim-res{margin:0;color:#e4e9f7}
+    .pa-sim-res b{color:#FD9644;font-size:1.15rem}
+    .pa-sim-obs{margin:10px 0 0;font-size:.8rem;color:#c9d2ea}
   </style>
 </head>
 <body>
@@ -228,6 +236,18 @@
             </ul></div>
           </div>
           <p class="pa-plano-obs">* O WhatsApp automático depende de uma assinatura da API oficial da Meta, paga à parte pelo contratante.</p>
+          <div class="pa-sim" id="sim">
+            <p class="pa-sim-t">Simule o custo do WhatsApp automático</p>
+            <label class="pa-sim-l" for="sim-cli">Clientes atendidos por mês: <b id="sim-cli-v">400</b></label>
+            <input type="range" id="sim-cli" min="50" max="1000" step="10" value="400" aria-describedby="sim-res">
+            <ul class="pa-sim-msgs">
+              <li>Confirmação do agendamento</li>
+              <li>Lembrete na véspera</li>
+              <li>Avaliação após o atendimento</li>
+            </ul>
+            <p class="pa-sim-res" id="sim-res">Estimativa: <b id="sim-total">R$ 0,00</b> por mês, pagos direto à Meta.</p>
+            <p class="pa-sim-obs">Preço considerado: <span id="sim-preco">R$ 0,0350</span> por mensagem. Confira a tabela atual da Meta antes de contratar.</p>
+          </div>
           <div class="pa-cta">
             <a class="btn btn-wa" href="https://api.whatsapp.com/send/?phone=5511960817141&amp;text=Ol%C3%A1%2C%20vi%20o%20ChamaPr%C3%B3%20no%20site%20da%20Mann%20Systems%20e%20quero%20começar." target="_blank" rel="noopener">Quero começar</a>
           </div>
@@ -409,6 +429,23 @@
     gal.scrollTo({ left: X(1), behavior: 'auto' }); marcar();
     atualizarPausa();
     if (reduzir) { paused = true; atualizarPausa(); } else iniciarAuto();
+  })();
+  </script>
+  <script>
+  (function () {
+    /* Preço por mensagem (categoria utilidade, Brasil). Confirmar na tabela atual da Meta antes de publicar. */
+    var PRECO_MSG = 0.035, MSG_POR_CLIENTE = 3;
+    var range = document.getElementById('sim-cli'), out = document.getElementById('sim-cli-v');
+    var total = document.getElementById('sim-total'), precoTxt = document.getElementById('sim-preco');
+    var brl = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+    precoTxt.textContent = PRECO_MSG.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 4 });
+    function atualizar() {
+      var n = parseInt(range.value, 10) || 0;
+      out.textContent = n;
+      total.textContent = brl(n * MSG_POR_CLIENTE * PRECO_MSG);
+    }
+    range.addEventListener('input', atualizar);
+    atualizar();
   })();
   </script>
 </body>
