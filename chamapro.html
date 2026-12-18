@@ -44,6 +44,34 @@
   <link rel="stylesheet" href="css/pesqapp.css">
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ChamaPró", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "description": "Agendamento online para prestadores de serviço: link de agendamento, agenda por profissional, clientes, financeiro, estoque e assinaturas.", "url": "https://jonnathanproenca.github.io/mannsystems/chamapro.html", "image": "https://jonnathanproenca.github.io/mannsystems/images/chamapro/og-chamapro.jpg", "offers": {"@type": "Offer", "price": "49.90", "priceCurrency": "BRL", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49.90", "priceCurrency": "BRL", "unitText": "MONTH"}}, "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "Mann Systems Consulting", "url": "https://jonnathanproenca.github.io/mannsystems/"}}</script>
+  <style>
+    .mg{position:relative;margin-top:8px}
+    .mg-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+    .mg-pause{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s}
+    .mg-pause:hover,.mg-pause:focus-visible{background:#FD9644;border-color:#FD9644;color:#050920}
+    .mg-pause svg{width:16px;height:16px;fill:currentColor}
+    .mg-pause svg[hidden]{display:none!important}
+    .mg-wrap{position:relative}
+    #gal{position:relative;grid-auto-columns:min(78%,560px);scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    #gal::-webkit-scrollbar{display:none}
+    #gal.arrastando{cursor:grabbing;scroll-snap-type:none}
+    #gal.sem-snap{scroll-snap-type:none!important}
+    #gal button{flex:none;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:#0b1448;cursor:pointer;-webkit-user-drag:none}
+    #gal img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+    #gal .mg-legenda{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,9,32,.85));color:#fff;font-size:.95rem;text-align:center;pointer-events:none}
+    #gal button{position:relative}
+    .mg-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:56px;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));transition:color .3s}
+    .mg-arrow:hover,.mg-arrow:focus-visible{color:#FD9644}
+    .mg-arrow svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .mg-prev{left:6px}.mg-next{right:6px}
+    .mg-dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+    .mg-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s,transform .3s}
+    .mg-dots button[aria-current="true"]{background:#FD9644;transform:scale(1.25)}
+    @media (max-width:600px){.mg-arrow{width:30px;height:44px}.mg-prev{left:0}.mg-next{right:0}.mg-arrow svg{width:24px;height:24px}}
+    @media (prefers-reduced-motion:reduce){#gal{scroll-behavior:auto}}
+    #gal button{aspect-ratio:4/5}
+    #gal img{object-fit:contain;background:#0b1448}
+  </style>
 </head>
 <body>
   <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
@@ -139,7 +167,15 @@
           <h2>O cliente agenda, você acompanha o dia.</h2>
           <p>Imagens do ambiente de demonstração, com dados fictícios. Toque para ampliar.</p>
         </header>
-        <div class="pa-gal" id="gal"><button type="button" data-full="images/chamapro/comquem.webp" data-alt="Escolha do profissional, com opção sem preferência"><img src="images/chamapro/comquem.webp" alt="Escolha do profissional, com opção sem preferência" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/servicos.webp" data-alt="Escolha de um ou mais serviços com preço e duração"><img src="images/chamapro/servicos.webp" alt="Escolha de um ou mais serviços com preço e duração" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/diahora.webp" data-alt="Calendário com os horários livres do dia escolhido"><img src="images/chamapro/diahora.webp" alt="Calendário com os horários livres do dia escolhido" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/dados.webp" data-alt="Confirmação com serviço, dia, horário e dados do cliente"><img src="images/chamapro/dados.webp" alt="Confirmação com serviço, dia, horário e dados do cliente" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/confirmacao.webp" data-alt="Agendamento realizado com confirmação"><img src="images/chamapro/confirmacao.webp" alt="Agendamento realizado com confirmação" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/agenda.webp" data-alt="Agenda do dia por profissional"><img src="images/chamapro/agenda.webp" alt="Agenda do dia por profissional" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/clientes.webp" data-alt="Lista de clientes com visitas, faltas e gasto"><img src="images/chamapro/clientes.webp" alt="Lista de clientes com visitas, faltas e gasto" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/financeiro.webp" data-alt="Financeiro com receita, repasses, despesas e lucro"><img src="images/chamapro/financeiro.webp" alt="Financeiro com receita, repasses, despesas e lucro" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/estoque.webp" data-alt="Estoque com entradas, saídas e alerta de mínimo"><img src="images/chamapro/estoque.webp" alt="Estoque com entradas, saídas e alerta de mínimo" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/dashboard.webp" data-alt="Dashboard com meta de faturamento e indicadores do mês"><img src="images/chamapro/dashboard.webp" alt="Dashboard com meta de faturamento e indicadores do mês" width="800" height="805" loading="lazy"></button></div>
+        <div class="mg" id="mg">
+          <div class="mg-top"><button type="button" class="mg-pause" aria-pressed="false" aria-label="Pausar troca automática" title="Pausar troca automática"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5l12 7-12 7z"/></svg></button></div>
+          <div class="mg-wrap">
+            <button type="button" class="mg-arrow mg-prev" aria-label="Tela anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div class="pa-gal" id="gal"><button type="button" data-full="images/chamapro/comquem.webp" data-alt="Escolha do profissional, com opção sem preferência"><img src="images/chamapro/comquem.webp" alt="Escolha do profissional, com opção sem preferência" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/servicos.webp" data-alt="Escolha de um ou mais serviços com preço e duração"><img src="images/chamapro/servicos.webp" alt="Escolha de um ou mais serviços com preço e duração" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/diahora.webp" data-alt="Calendário com os horários livres do dia escolhido"><img src="images/chamapro/diahora.webp" alt="Calendário com os horários livres do dia escolhido" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/dados.webp" data-alt="Confirmação com serviço, dia, horário e dados do cliente"><img src="images/chamapro/dados.webp" alt="Confirmação com serviço, dia, horário e dados do cliente" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/confirmacao.webp" data-alt="Agendamento realizado com confirmação"><img src="images/chamapro/confirmacao.webp" alt="Agendamento realizado com confirmação" width="800" height="888" loading="lazy"></button><button type="button" data-full="images/chamapro/agenda.webp" data-alt="Agenda do dia por profissional"><img src="images/chamapro/agenda.webp" alt="Agenda do dia por profissional" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/clientes.webp" data-alt="Lista de clientes com visitas, faltas e gasto"><img src="images/chamapro/clientes.webp" alt="Lista de clientes com visitas, faltas e gasto" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/financeiro.webp" data-alt="Financeiro com receita, repasses, despesas e lucro"><img src="images/chamapro/financeiro.webp" alt="Financeiro com receita, repasses, despesas e lucro" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/estoque.webp" data-alt="Estoque com entradas, saídas e alerta de mínimo"><img src="images/chamapro/estoque.webp" alt="Estoque com entradas, saídas e alerta de mínimo" width="800" height="805" loading="lazy"></button><button type="button" data-full="images/chamapro/dashboard.webp" data-alt="Dashboard com meta de faturamento e indicadores do mês"><img src="images/chamapro/dashboard.webp" alt="Dashboard com meta de faturamento e indicadores do mês" width="800" height="805" loading="lazy"></button></div>
+            <button type="button" class="mg-arrow mg-next" aria-label="Próxima tela"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+          <div class="mg-dots" role="group" aria-label="Escolher tela"></div>
+        </div>
       </div>
     </section>
 
@@ -253,5 +289,105 @@
   <script src="js/config.js"></script>
   <script src="js/consent.js"></script>
   <script src="js/pesqapp.js"></script>
+  <script>
+  (function () {
+    var gal = document.getElementById('gal'), mg = document.getElementById('mg');
+    var dotsWrap = mg.querySelector('.mg-dots'), pause = mg.querySelector('.mg-pause');
+    var prev = mg.querySelector('.mg-prev'), next = mg.querySelector('.mg-next');
+    var orig = [].slice.call(gal.children), n = orig.length;
+    var reduzir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* loop: cópia da última antes da primeira, cópia da primeira depois da última */
+    var copiaFim = orig[n - 1].cloneNode(true), copiaIni = orig[0].cloneNode(true);
+    [copiaFim, copiaIni].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; });
+    gal.insertBefore(copiaFim, orig[0]); gal.appendChild(copiaIni);
+    var all = [].slice.call(gal.children), pos = 1, animando = false, arrastando = false, timerMov = null, timerAuto = null, paused = false;
+    var dots = orig.map(function (_, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ir para a tela ' + (i + 1));
+      b.addEventListener('click', function () { mover(i + 1, true); reiniciarAuto(); }); dotsWrap.appendChild(b); return b;
+    });
+    function X(p) { return all[p].offsetLeft; }
+    function real(p) { return (p - 1 + n) % n; }
+    function marcar() { dots.forEach(function (d, i) { d.setAttribute('aria-current', i === real(pos) ? 'true' : 'false'); }); }
+    function saltar(p) {
+      /* salto sem animação e sem snap: troca a cópia pelo original equivalente */
+      gal.classList.add('sem-snap'); pos = p; gal.scrollLeft = X(p);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { gal.classList.remove('sem-snap'); }); });
+    }
+    function acertar() {
+      if (pos === 0) saltar(n);
+      else if (pos === n + 1) saltar(1);
+      marcar();
+    }
+    function fimMovimento(fn) {
+      var feito = false;
+      function ok() { if (feito) return; feito = true; gal.removeEventListener('scrollend', ok); clearTimeout(timerMov); animando = false; fn(); }
+      if ('onscrollend' in window) gal.addEventListener('scrollend', ok);
+      timerMov = setTimeout(ok, 900);
+    }
+    function mover(p, suave) {
+      pos = p; animando = true; marcar();
+      if (!suave || reduzir) { gal.classList.add('sem-snap'); gal.scrollLeft = X(p); requestAnimationFrame(function () { requestAnimationFrame(function () { gal.classList.remove('sem-snap'); }); }); animando = false; acertar(); return; }
+      gal.classList.add('sem-snap');
+      fimMovimento(function () { acertar(); requestAnimationFrame(function () { gal.classList.remove('sem-snap'); }); });
+      gal.scrollTo({ left: X(p), behavior: 'smooth' });
+    }
+    function tick() { if (!paused && !arrastando && !animando) mover(pos + 1, true); }
+    function iniciarAuto() { if (!timerAuto && !paused) timerAuto = setInterval(tick, 4500); }
+    function pararAuto() { clearInterval(timerAuto); timerAuto = null; }
+    function reiniciarAuto() { pararAuto(); iniciarAuto(); }
+    function atualizarPausa() {
+      pause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pause.setAttribute('aria-label', paused ? 'Retomar troca automática' : 'Pausar troca automática');
+      pause.title = pause.getAttribute('aria-label');
+      pause.querySelector('.ic-pause').hidden = paused; pause.querySelector('.ic-play').hidden = !paused;
+    }
+    pause.addEventListener('click', function () { paused = !paused; atualizarPausa(); if (paused) pararAuto(); else iniciarAuto(); });
+    prev.addEventListener('click', function () { mover(pos - 1, true); reiniciarAuto(); });
+    next.addEventListener('click', function () { mover(pos + 1, true); reiniciarAuto(); });
+
+    /* deslize nativo (toque) e fim de movimento */
+    var tScroll = null;
+    gal.addEventListener('scroll', function () {
+      if (animando || arrastando) return;
+      clearTimeout(tScroll);
+      tScroll = setTimeout(function () {
+        var w = X(2) - X(1), p = Math.round(gal.scrollLeft / w);
+        pos = Math.max(0, Math.min(n + 1, p)); acertar();
+      }, 120);
+    }, { passive: true });
+
+    /* arrastar com o mouse */
+    var x0 = 0, s0 = 0, arrastou = false, ativo = false;
+    gal.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      ativo = true; arrastou = false; x0 = e.clientX; s0 = gal.scrollLeft; pararAuto(); animando = false; clearTimeout(timerMov);
+    });
+    gal.addEventListener('pointermove', function (e) {
+      if (!ativo) return; var dx = e.clientX - x0;
+      if (!arrastou && Math.abs(dx) > 6) { arrastou = true; arrastando = true; gal.classList.add('arrastando'); gal.setPointerCapture(e.pointerId); }
+      if (arrastou) gal.scrollLeft = s0 - dx;
+    });
+    function soltar() {
+      if (!ativo) return; ativo = false;
+      if (arrastou) {
+        arrastando = false; gal.classList.remove('arrastando');
+        var w = X(2) - X(1), p = Math.max(0, Math.min(n + 1, Math.round(gal.scrollLeft / w)));
+        mover(p, true); setTimeout(function () { arrastou = false; }, 0);
+      }
+      reiniciarAuto();
+    }
+    gal.addEventListener('pointerup', soltar);
+    gal.addEventListener('pointercancel', soltar);
+    gal.addEventListener('pointerleave', function () { if (ativo && !arrastou) { ativo = false; reiniciarAuto(); } });
+    /* clique depois de arrastar não abre a ampliação */
+    gal.addEventListener('click', function (e) { if (arrastou) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    gal.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* posição inicial: primeira tela real */
+    gal.scrollTo({ left: X(1), behavior: 'auto' }); marcar();
+    atualizarPausa();
+    if (reduzir) { paused = true; atualizarPausa(); } else iniciarAuto();
+  })();
+  </script>
 </body>
 </html>
