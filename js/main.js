@@ -17,20 +17,26 @@
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
 
-  /* ---------- tema ---------- */
+  /* ---------- tema: claro, escuro ou do sistema (padrão) ---------- */
   var KEY = 'mann-theme';
-  function getSaved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  var saved = getSaved();
-  var dark = true; /* versão glass: sempre escura */
-  function applyTheme() {
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#070B22' : '#1E3799');
+  var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function getMode() { try { var v = localStorage.getItem(KEY); return (v === 'light' || v === 'dark') ? v : 'system'; } catch (e) { return 'system'; } }
+  function setMode(v) { try { if (v === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (e) {} }
+  function applyTheme(mode) {
+    if (mode === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode);
+    var dark = mode === 'dark' || (mode === 'system' && !!(mql && mql.matches));
+    var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#050506' : '#F4F3EF');
     var fav = $('link[rel="icon"]'); if (fav) fav.href = (dark ? 'images/Logo-Dark.ico' : 'images/Logo.ico');
+    $$('[data-theme-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-mode') === mode)); });
   }
-  applyTheme();
-  var themeBtn = $('#theme');
-  if (themeBtn) themeBtn.addEventListener('click', function () { dark = !dark; save(dark ? 'dark' : 'light'); applyTheme(); });
+  applyTheme(getMode());
+  $$('[data-theme-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { var m = b.getAttribute('data-theme-mode'); setMode(m); applyTheme(m); });
+  });
+  if (mql) {
+    var onSys = function () { if (getMode() === 'system') applyTheme('system'); };
+    if (mql.addEventListener) mql.addEventListener('change', onSys); else if (mql.addListener) mql.addListener(onSys);
+  }
 
   /* ---------- menu mobile ---------- */
   var burger = $('#burger'), menu = $('#menu');
