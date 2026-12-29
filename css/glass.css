@@ -78,9 +78,10 @@ body{background:var(--paper)}
 .field input:focus,.field textarea:focus{background:var(--surface)}
 
 /* rodapé */
-.foot{background:var(--panel);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.foot{background:var(--foot-bg);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
 .totop{background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--edge)}
-.totop:hover{background:var(--orange);color:var(--on-navy)}
+.totop{color:var(--ink)}
+.totop:hover{background:var(--orange);color:#111114}
 
 /* menu mobile */
 @media (max-width:860px){
@@ -156,12 +157,12 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
 
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px 40px;align-items:start}
 .foot-brand{display:grid;gap:16px}
-.foot address{font-style:normal;font-size:.95rem;line-height:1.6;color:var(--panel-muted)}
+.foot address{font-style:normal;font-size:.95rem;line-height:1.6;color:var(--foot-muted)}
 .foot address a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .foot nav{display:grid;gap:8px;align-content:start}
-.foot-copy p{width:auto;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
-.foot nav a{color:var(--panel-text)}
-.foot nav a:hover{color:var(--panel-ink)}
+.foot-copy p{width:auto;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.foot nav a{color:var(--foot-text)}
+.foot nav a:hover{color:var(--foot-ink)}
 
 @media (max-width:860px){
   .foot-grid{grid-template-columns:1fr 1fr}
@@ -185,7 +186,7 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
 /* legibilidade: painéis de leitura mais escuros sobre os orbes claros */
 .doc{background:var(--surface)}
 .form{background:var(--surface)}
-.foot,.legal-foot{background:var(--panel);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.foot,.legal-foot{background:var(--foot-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .nf .big img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
 
 /* menu: sem quebra de linha e compacto em larguras médias */
@@ -237,3 +238,6 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
 .ph-mark.logo-on-light{background:var(--surface);border-radius:24px;padding:16px;box-sizing:border-box}
 .ph-mark.logo-on-dark{background:var(--panel);border-radius:24px;padding:16px;box-sizing:border-box}
 .ph-mark{height:auto;aspect-ratio:329/332}
+
+/* ===== rodapé claro/escuro e símbolo sem fundo ===== */
+.ph-mark.logo-on-light,.ph-mark.logo-on-dark{background:none;padding:0;border-radius:0}
