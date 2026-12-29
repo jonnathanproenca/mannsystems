@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" role="img" aria-label="Mann Systems Consulting">
+  <g transform="translate(14,14)">
+  <polygon fill="#8A8F98" stroke="#8A8F98" stroke-width="3.4" stroke-linejoin="round" points="151,23 104,70 104,73 157,126 160,126 207,77"/>
+  <polygon fill="#C9A86A" stroke="#C9A86A" stroke-width="3.4" stroke-linejoin="round" points="132,0 129,0 82,49 82,52 99,69 102,69 149,22 149,19"/>
+  <polygon fill="#8A8F98" stroke="#8A8F98" stroke-width="3.4" stroke-linejoin="round" points="157,171 155,171 154,244 150,244 137,231 137,176 89,222 89,264 147,321 150,321 204,267 204,218"/>
+  <polygon fill="#D7D9DE" stroke="#D7D9DE" stroke-width="3.4" stroke-linejoin="round" points="86,101 66,101 5,162 73,232 76,232 137,171 137,152"/>
+  <polygon fill="#D7D9DE" stroke="#D7D9DE" stroke-width="3.4" stroke-linejoin="round" points="223,99 157,165 157,168 189,200 222,168 226,168 241,183 247,186 278,153 264,137"/>
+  <polygon fill="#C9A86A" stroke="#C9A86A" stroke-width="3.4" stroke-linejoin="round" points="282,154 265,170 264,244 270,241 323,193"/>
+  </g>
+  <text x="390" y="175" font-family="'Bricolage Grotesque','Noto Sans Display',sans-serif" font-size="92" font-weight="800" letter-spacing="-2" fill="#FFFFFF">Mann <tspan fill="#9AA0A8">Systems</tspan></text>
+  <text x="394" y="245" font-family="'Instrument Sans','Noto Sans Display',sans-serif" font-size="40" font-weight="600" letter-spacing="14" fill="#D8BE8C">CONSULTING</text>
+</svg>
