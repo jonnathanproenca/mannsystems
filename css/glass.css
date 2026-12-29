@@ -241,3 +241,12 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
 
 /* ===== rodapé claro/escuro e símbolo sem fundo ===== */
 .ph-mark.logo-on-light,.ph-mark.logo-on-dark{background:none;padding:0;border-radius:0}
+/* ===== seção Método: textos com o tema (sem painel escuro) ===== */
+.sec-dark{background:transparent;color:var(--text)}
+.sec-dark .h-lg,.sec-dark h3{color:var(--ink)}
+.sec-dark .lead{color:var(--muted)}
+.steps p{color:var(--muted)}
+.steps .n{color:var(--ink)}
+.steps li:nth-child(4) .n{border-color:var(--ink)}
+.steps li:hover .n{color:var(--on-navy)}
+.steps-line{background:var(--line)}
