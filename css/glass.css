@@ -5,7 +5,7 @@ body{background:var(--paper)}
 .orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--orb-bg)}
 .orbs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--orb-op);will-change:transform}
 .o1{width:62vmax;height:62vmax;left:-18vmax;top:-20vmax;background:var(--orb-a);animation:drift1 26s ease-in-out infinite alternate}
-.o2{width:46vmax;height:46vmax;right:-14vmax;top:18vh;background:var(--orb-b);opacity:.45;animation:drift2 32s ease-in-out infinite alternate}
+.o2{width:46vmax;height:46vmax;right:-14vmax;top:18vh;background:var(--orb-b);opacity:var(--orb-b-op);animation:drift2 32s ease-in-out infinite alternate}
 .o3{width:34vmax;height:34vmax;left:30vw;bottom:-16vmax;background:var(--orb-c);opacity:.32;animation:drift3 38s ease-in-out infinite alternate}
 .o4{width:28vmax;height:28vmax;right:22vw;top:-10vmax;background:var(--orb-d);opacity:.35;animation:drift2 44s ease-in-out infinite alternate-reverse}
 @keyframes drift1{to{transform:translate(12vmax,10vmax) scale(1.12)}}

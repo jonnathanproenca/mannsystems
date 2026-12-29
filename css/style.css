@@ -11,7 +11,7 @@
   --shadow:0 1px 2px rgba(17,17,20,.06),0 18px 40px -18px rgba(17,17,20,.3),var(--edge);
   --danger:#B42318; --link:#7A5C22; --ok:#15803D;
   --orb-bg:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F4F3EF 60%);
-  --orb-a:#5B6068; --orb-b:#C9A86A; --orb-c:#111114; --orb-d:#8A8F98; --orb-op:.22;
+  --orb-a:#5B6068; --orb-b:#C9A86A; --orb-c:#111114; --orb-d:#8A8F98; --orb-op:.22; --orb-b-op:.45;
   color-scheme:light;
   --f-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --f-body:'Instrument Sans','Segoe UI',system-ui,sans-serif;
@@ -30,7 +30,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.8),var(--edge);
   --danger:#FF9AA0; --link:#D8BE8C; --ok:#5BE08A;
   --orb-bg:radial-gradient(120% 90% at 50% 0%,#1A1A1F 0%,#0C0C0E 60%);
-  --orb-a:#5B6068; --orb-b:#C9A86A; --orb-c:#2A2A31; --orb-d:#8A8F98; --orb-op:.5;
+  --orb-a:#5B6068; --orb-b:#C9A86A; --orb-c:#2A2A31; --orb-d:#8A8F98; --orb-op:.5; --orb-b-op:.12;
   color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
@@ -46,7 +46,7 @@
     --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -18px rgba(0,0,0,.8),var(--edge);
     --danger:#FF9AA0; --link:#D8BE8C; --ok:#5BE08A;
     --orb-bg:radial-gradient(120% 90% at 50% 0%,#1A1A1F 0%,#0C0C0E 60%);
-    --orb-a:#5B6068; --orb-b:#C9A86A; --orb-c:#2A2A31; --orb-d:#8A8F98; --orb-op:.5;
+    --orb-a:#5B6068; --orb-b:#C9A86A; --orb-c:#2A2A31; --orb-d:#8A8F98; --orb-op:.5; --orb-b-op:.12;
     color-scheme:dark;
   }
 }
@@ -136,7 +136,6 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .piece{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.5);filter:drop-shadow(0 14px 16px rgba(17,17,20,.22));will-change:transform}
 .piece.in{animation:snap 1.25s var(--d) cubic-bezier(.22,1.25,.36,1) forwards}
 @keyframes snap{to{opacity:1;transform:translate(var(--px,0px),var(--py,0px)) rotate(0) scale(1)}}
-:root[data-theme="dark"] .pc-c{filter:brightness(1.7) saturate(1.1) drop-shadow(0 0 22px rgba(201,168,106,.35))}
 .stage-tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:.88rem;color:var(--muted);white-space:nowrap;box-shadow:var(--shadow);opacity:0;animation:fade .8s 1.9s var(--ease) forwards}
 .stage-tag i{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,168,106,.6)}100%{box-shadow:0 0 0 12px rgba(201,168,106,0)}}
@@ -214,7 +213,6 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ph-c{left:8%;bottom:0;width:54%;height:34%;z-index:3;border:6px solid var(--paper)}
 .ph-mark{position:absolute;right:4%;bottom:4%;width:24%;z-index:4;filter:drop-shadow(0 14px 14px rgba(17,17,20,.35));animation:bob 6s ease-in-out infinite}
 :root[data-theme="dark"] .ph{border-color:var(--paper)}
-:root[data-theme="dark"] .ph-mark{filter:brightness(1.7) drop-shadow(0 0 16px rgba(201,168,106,.4))}
 @keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
 
 /* tabs */
