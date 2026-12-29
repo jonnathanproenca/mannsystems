@@ -231,3 +231,9 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
 .theme-opt:hover{color:var(--ink)}
 .theme-opt[aria-pressed="true"]{background:var(--navy);color:var(--on-navy)}
 @media (max-width:420px){.theme-opt{width:30px;height:30px}.theme-opt svg{width:16px;height:16px}}
+
+/* ===== ajustes do tema: aba selecionada, símbolo sobre foto e logo do rodapé ===== */
+.tab-list button[aria-selected="true"] svg{color:var(--on-navy)}
+.ph-mark.logo-on-light{background:var(--surface);border-radius:24px;padding:16px;box-sizing:border-box}
+.ph-mark.logo-on-dark{background:var(--panel);border-radius:24px;padding:16px;box-sizing:border-box}
+.ph-mark{height:auto;aspect-ratio:329/332}
