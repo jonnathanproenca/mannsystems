@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 360" role="img" aria-label="ChamaPró">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E3799"/><stop offset="1" stop-color="#45AAF2"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="332" rx="80" fill="url(#g)"/>
+  <path d="M 228 240 A 78 78 0 1 1 228 120" fill="none" stroke="#FFFFFF" stroke-width="35" stroke-linecap="round"/>
+  <path d="M 140 189 L 171 222 L 239 132" fill="none" stroke="#FD9644" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="205" font-family="'Bricolage Grotesque','Noto Sans Display',sans-serif" font-size="128" font-weight="800" letter-spacing="-3" fill="#FFFFFF">Chama<tspan fill="#FD9644">Pró</tspan></text>
+  <text x="404" y="278" font-family="'Instrument Sans','Noto Sans Display',sans-serif" font-size="33" font-weight="600" letter-spacing="9" fill="#BEC8E6">AGENDA ONLINE, SEM ESPERA</text>
+</svg>
