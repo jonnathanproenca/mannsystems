@@ -7,10 +7,9 @@ window.MANN = {
   GA_ID: 'G-C02ENL6Y0C',
 
   /* Formulário: cole o endereço de um serviço como Formspree (https://formspree.io/f/xxxx).
-     Vazio = o formulário abre o WhatsApp ou o e-mail com a mensagem pronta. */
+     Vazio = o formulário abre o WhatsApp com a mensagem pronta. */
   FORM_ENDPOINT: '',
 
   /* WhatsApp com DDI e DDD, só números. */
-  WHATSAPP: '5511960817141',
-  EMAIL: 'jonnathan-lemos@hotmail.com'
+  WHATSAPP: '5511960817141'
 };

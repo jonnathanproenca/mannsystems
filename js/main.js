@@ -187,7 +187,7 @@
 
   /* ---------- formulário ---------- */
   var cfg = window.MANN || {};
-  var WA = cfg.WHATSAPP || '5511960817141', MAIL = cfg.EMAIL || 'jonnathan-lemos@hotmail.com';
+  var WA = cfg.WHATSAPP || '5511960817141';
   var form = $('#form'), note = $('#form-note'), tel = $('#f-tel');
   var NOTE_DEFAULT = note.textContent;
   tel.addEventListener('input', function () {
@@ -251,7 +251,7 @@
         .catch(function () {
           setBusy(false);
           note.className = 'form-note err';
-          note.textContent = 'Não foi possível enviar agora. Tente pelo WhatsApp ou pelo e-mail ' + MAIL + '.';
+          note.textContent = 'Não foi possível enviar agora. Tente de novo ou fale com a gente pelo WhatsApp.';
         });
       return;
     }
@@ -260,9 +260,6 @@
       var w = window.open(url, '_blank');
       if (w) { try { w.opener = null; } catch (x) {} setTimeout(thanks, 900); }
       else { window.location.href = url; }
-    } else {
-      window.location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Contato pelo site: ' + n) + '&body=' + encodeURIComponent(text);
-      setTimeout(thanks, 1400);
     }
   });
 
