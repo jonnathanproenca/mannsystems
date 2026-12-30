@@ -164,7 +164,25 @@
     row.addEventListener('focusin', function () { paused = true; });
     row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) paused = false; });
     window.addEventListener('resize', place);
-    grid.addEventListener('scroll', place, { passive: true });
+    var settleTimer = null;
+    function settle() {
+      var mid = grid.scrollLeft + grid.clientWidth / 2, best = idx, dist = Infinity;
+      cells.forEach(function (c, k) {
+        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+        if (d < dist) { dist = d; best = k; }
+      });
+      if (best !== idx) show(best);
+    }
+    grid.addEventListener('scroll', function () {
+      place();
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 140);
+    }, { passive: true });
+    grid.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    grid.addEventListener('touchend', function () { paused = false; }, { passive: true });
+    btns.forEach(function (b, i) {
+      b.addEventListener('pointerdown', function () { b.dataset.wasActive = String(idx === i); });
+    });
     show(0);
     timer = setInterval(function () { if (!paused) show((idx + 1) % btns.length); }, 5000);
   })();
@@ -172,6 +190,9 @@
   /* ---------- serviços: detalhes em diálogo ---------- */
   $$('.svc-open').forEach(function (b) {
     b.addEventListener('click', function () {
+      var grid = $('.svc-grid');
+      /* no celular (linha rolável), o primeiro toque só destaca o serviço */
+      if (grid && grid.scrollWidth > grid.clientWidth + 2 && b.dataset.wasActive === 'false') return;
       var d = document.getElementById(b.getAttribute('aria-controls'));
       if (d && d.showModal) d.showModal();
     });
