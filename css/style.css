@@ -184,7 +184,7 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .svc-dialog[open]{animation:swap .45s var(--ease)}
 .svc-dialog::backdrop{background:rgba(10,10,12,.6);backdrop-filter:blur(4px)}
 .svc-dialog-in{position:relative;display:grid;gap:14px;padding:44px 44px 40px;justify-items:start}
-.svc-dialog .svc-ic{width:80px;height:80px;margin:0 0 6px}
+.svc-dialog .svc-ic{width:80px;height:80px;margin:0 0 6px;justify-self:center}
 .svc-dialog .svc-ic svg{width:34px;height:34px}
 .svc-dialog h3{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.02em;color:var(--ink)}
 .svc-dialog p{font-size:1.1rem;color:var(--muted)}
