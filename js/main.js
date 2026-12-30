@@ -136,6 +136,19 @@
     });
   }
 
+  /* ---------- serviços: detalhes em diálogo ---------- */
+  $$('.svc-open').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('aria-controls'));
+      if (d && d.showModal) d.showModal();
+    });
+  });
+  $$('.svc-dialog').forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('[data-close]')) d.close();
+    });
+  });
+
   /* ---------- abas missão / visão / valores ---------- */
   var tabs = $$('[role="tab"]'), panels = $$('[role="tabpanel"]');
   function selectTab(t, focus) {
