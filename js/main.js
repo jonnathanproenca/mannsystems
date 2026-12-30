@@ -136,6 +136,35 @@
     });
   }
 
+  /* ---------- serviços: destaque automático, hover e foco ---------- */
+  (function () {
+    var row = $('.svc-row'), panels = $('.svc-panels');
+    if (!row || !panels) return;
+    var cells = $$('.svc-cell'), infos = $$('.svc-info'), btns = $$('.svc-open');
+    var idx = 0, paused = false, timer = null;
+    function place() {
+      var b = btns[idx].getBoundingClientRect(), p = panels.getBoundingClientRect();
+      panels.style.setProperty('--tx', (b.left + b.width / 2 - p.left) + 'px');
+    }
+    function show(i) {
+      idx = i;
+      cells.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+      infos.forEach(function (n, k) { n.classList.toggle('is-on', k === i); n.setAttribute('aria-hidden', String(k !== i)); });
+      place();
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('mouseenter', function () { show(i); });
+      b.addEventListener('focus', function () { show(i); });
+    });
+    row.addEventListener('mouseenter', function () { paused = true; });
+    row.addEventListener('mouseleave', function () { paused = false; });
+    row.addEventListener('focusin', function () { paused = true; });
+    row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) paused = false; });
+    window.addEventListener('resize', place);
+    show(0);
+    timer = setInterval(function () { if (!paused) show((idx + 1) % btns.length); }, 5000);
+  })();
+
   /* ---------- serviços: detalhes em diálogo ---------- */
   $$('.svc-open').forEach(function (b) {
     b.addEventListener('click', function () {

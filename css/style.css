@@ -168,19 +168,20 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .svc-open:focus-visible{outline:2px solid var(--c,var(--ink));outline-offset:6px;border-radius:24px}
 .svc-ic{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:background .35s,transform .35s var(--ease)}
 .svc-ic svg{width:42px;height:42px;color:var(--c);stroke-width:1.6;transition:color .35s}
-.svc-open:is(:hover,:focus-visible) .svc-ic{background:var(--c);transform:scale(1.05)}
-.svc-open:is(:hover,:focus-visible) .svc-ic svg{color:#fff}
+.svc-cell.is-on .svc-ic{background:var(--c);transform:scale(1.05)}
+.svc-cell.is-on .svc-ic svg{color:#fff}
 .svc-name{font-family:var(--f-display);font-weight:700;font-size:clamp(1.05rem,1.5vw,1.3rem);letter-spacing:-.01em;color:var(--ink);line-height:1.2;max-width:14ch}
 .svc-panels{position:relative;min-height:190px;margin-top:28px}
-.svc-info{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-content:center;padding:34px 40px;border-radius:24px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.svc-panels{--tx:50%}
+.svc-info{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-content:center;padding:34px 40px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.svc-info.is-on{opacity:1;visibility:visible}
+.svc-panels::before,.svc-panels::after{content:"";position:absolute;left:var(--tx);transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;pointer-events:none;z-index:2;transition:left .45s var(--ease)}
+.svc-panels::before{top:-15px;border-bottom:15px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.svc-panels::after{top:-13px;border-bottom:13px solid var(--surface)}
 .svc-info p{font-size:1.15rem;color:var(--muted);max-width:38ch}
 .svc-info ul{display:grid;gap:10px}
 .svc-info li{position:relative;padding-left:28px;color:var(--text)}
 .svc-info li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
-.svc-row:has(#s1:is(:hover,:focus)) .svc-info[data-i="1"],
-.svc-row:has(#s2:is(:hover,:focus)) .svc-info[data-i="2"],
-.svc-row:has(#s3:is(:hover,:focus)) .svc-info[data-i="3"],
-.svc-row:has(#s4:is(:hover,:focus)) .svc-info[data-i="4"]{opacity:1;visibility:visible}
 .svc-dialog{margin:auto;border:0;border-radius:26px;padding:0;width:min(580px,92vw);max-width:92vw;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 .svc-dialog[open]{animation:swap .45s var(--ease)}
 .svc-dialog::backdrop{background:rgba(10,10,12,.6);backdrop-filter:blur(4px)}
