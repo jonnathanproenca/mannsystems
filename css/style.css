@@ -163,7 +163,7 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 
 /* serviços: linha de 4 ícones; detalhes abaixo no hover; diálogo no clique */
-.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .svc-open{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:12px 8px 8px;background:none;border:0;color:inherit;font:inherit;text-align:center;cursor:pointer}
 .svc-open:focus-visible{outline:2px solid var(--c,var(--ink));outline-offset:6px;border-radius:24px}
 .svc-ic{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:background .35s,transform .35s var(--ease)}
@@ -332,8 +332,10 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
-  .svc-ic{width:86px;height:86px}
+  .svc-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 30% 12px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .svc-grid::-webkit-scrollbar{display:none}
+  .svc-cell{flex:0 0 40%;scroll-snap-align:center}
+  .svc-ic{width:84px;height:84px}
   .svc-open{gap:14px}
   .steps{grid-template-columns:1fr}
   .stage-tag{white-space:normal;text-align:center;width:90%}

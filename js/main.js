@@ -138,18 +138,21 @@
 
   /* ---------- serviços: destaque automático, hover e foco ---------- */
   (function () {
-    var row = $('.svc-row'), panels = $('.svc-panels');
-    if (!row || !panels) return;
+    var row = $('.svc-row'), panels = $('.svc-panels'), grid = $('.svc-grid');
+    if (!row || !panels || !grid) return;
     var cells = $$('.svc-cell'), infos = $$('.svc-info'), btns = $$('.svc-open');
     var idx = 0, paused = false, timer = null;
     function place() {
       var b = btns[idx].getBoundingClientRect(), p = panels.getBoundingClientRect();
-      panels.style.setProperty('--tx', (b.left + b.width / 2 - p.left) + 'px');
+      var x = Math.min(Math.max(b.left + b.width / 2 - p.left, 32), p.width - 32);
+      panels.style.setProperty('--tx', x + 'px');
     }
     function show(i) {
       idx = i;
       cells.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
       infos.forEach(function (n, k) { n.classList.toggle('is-on', k === i); n.setAttribute('aria-hidden', String(k !== i)); });
+      var c = cells[i];
+      grid.scrollTo({ left: c.offsetLeft - (grid.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
       place();
     }
     btns.forEach(function (b, i) {
@@ -161,6 +164,7 @@
     row.addEventListener('focusin', function () { paused = true; });
     row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) paused = false; });
     window.addEventListener('resize', place);
+    grid.addEventListener('scroll', place, { passive: true });
     show(0);
     timer = setInterval(function () { if (!paused) show((idx + 1) % btns.length); }, 5000);
   })();
