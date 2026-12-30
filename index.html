@@ -515,9 +515,37 @@
             <label for="f-tel">Telefone com DDD</label>
             <p class="err" id="e-tel" hidden></p>
           </div>
+          <div class="field field--select">
+            <label for="f-assunto">O que você procura?</label>
+            <select id="f-assunto" name="assunto" required aria-describedby="e-assunto">
+              <option value="">Escolha uma opção</option>
+              <option>Serviço de TI</option>
+              <option>Conhecer um produto</option>
+              <option>Tirar uma dúvida</option>
+              <option>Parceria ou outro assunto</option>
+            </select>
+            <p class="err" id="e-assunto" hidden></p>
+          </div>
+          <div class="field field--select">
+            <label for="f-interesse">Serviço ou produto de interesse <span class="opt">(opcional)</span></label>
+            <select id="f-interesse" name="interesse">
+              <option value="">Nenhum em específico</option>
+              <optgroup label="Serviços">
+                <option>Infraestrutura de TI</option>
+                <option>Soluções de Software</option>
+                <option>Análise de Dados</option>
+                <option>Criação de Sites</option>
+              </optgroup>
+              <optgroup label="Produtos">
+                <option>PesqApp</option>
+                <option>ChamaPró</option>
+                <option>Mann Store</option>
+              </optgroup>
+            </select>
+          </div>
           <div class="field">
             <textarea id="f-msg" name="message" rows="5" placeholder=" " maxlength="2000" required aria-describedby="e-msg"></textarea>
-            <label for="f-msg">Como podemos ajudar?</label>
+            <label for="f-msg">Qual é o seu desafio ou objetivo?</label>
             <p class="err" id="e-msg" hidden></p>
           </div>
           <p class="form-note" id="form-note" role="status" aria-live="polite">A mensagem abre pronta no seu WhatsApp.</p>

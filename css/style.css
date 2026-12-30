@@ -275,6 +275,12 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 22%,transparent)}
 .field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{transform:translateY(-11px) scale(.78);color:var(--brand)}
 .field.bad input,.field.bad textarea{border-color:#E5484D}
+.field--select label{position:static;display:block;margin:0 0 8px 4px;font-weight:600;font-size:.95rem;color:var(--ink);pointer-events:auto}
+.field--select .opt{font-weight:400;color:var(--muted)}
+.field select{width:100%;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;transition:border-color .25s,box-shadow .25s}
+.field select:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 22%,transparent)}
+.field.bad select{border-color:#E5484D}
+.field.bad .field--select label,.field--select.bad label{color:#E5484D}
 .field.bad label{color:#E5484D}
 .form-note{font-size:.92rem;color:var(--muted)}
 .form-note.err{color:#E5484D}

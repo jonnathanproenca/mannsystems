@@ -71,6 +71,8 @@ body{background:var(--paper)}
 .form{background:var(--glass-strong);box-shadow:var(--shadow)}
 .field input,.field textarea{background:var(--paper);border-color:var(--line);color:var(--ink)}
 .field input:focus,.field textarea:focus{background:var(--surface)}
+.field select{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.field select:focus{background:var(--surface)}
 
 /* rodapé */
 .foot{background:var(--foot-bg);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
