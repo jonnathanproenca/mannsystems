@@ -150,7 +150,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;padding:2px 7px;bor
   .prod-stack > .pa-card .pa-tag{font-size:1.05rem;margin-bottom:14px}
   .prod-stack > .pa-card .pa-list{gap:10px}
   .prod-stack .pa-toggle,.prod-stack .pa-dots,.prod-stack .pa-prev,.prod-stack .pa-next,.prod-stack .pa-ctrl{display:none}
-  .prod-stack > .pa-card:not([data-pos="0"]){visibility:hidden;opacity:0}
+  .prod-stack > .pa-card:not([data-pos="0"]){display:none}
 }
 
 /* comparativo ChamaPró: cabe na tela sem rolagem lateral */
