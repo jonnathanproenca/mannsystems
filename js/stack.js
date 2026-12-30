@@ -10,10 +10,12 @@
     var n = slides.length;
     if (n < 2) return;
 
-    var dotsWrap = stack.querySelector('.pa-dots');
-    var prev = stack.querySelector('.pa-prev');
-    var next = stack.querySelector('.pa-next');
-    var toggle = stack.querySelector('.pa-toggle');
+    var navSel = stack.getAttribute('data-stack-nav');
+    var ctrl = (navSel && document.querySelector(navSel)) || stack;
+    var dotsWrap = null;
+    var prev = ctrl.querySelector('.pa-prev');
+    var next = ctrl.querySelector('.pa-next');
+    var toggle = ctrl.querySelector('.pa-toggle');
     var dots = [];
     var active = 0;
     var timer = null;

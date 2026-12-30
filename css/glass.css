@@ -266,6 +266,12 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
   .steps li{width:100%;text-align:center}
   .steps .n{display:grid;place-items:center;margin:0 auto}
   .steps p{margin-inline:auto}
+  .h-xl{font-size:2.4rem;line-height:1.04;letter-spacing:-.03em}
+  .hero-p{font-size:1.02rem;margin-top:20px}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:26px}
+  .hero-cta .btn{width:100%}
+  .hero-facts{gap:8px;margin-top:28px}
+  .hero-facts li{font-size:.84rem;padding:6px 12px}
   .wa-fab{width:52px;height:52px}
   .wa-fab::after{display:none}
   .wa-fab svg{width:26px;height:26px}

@@ -298,8 +298,7 @@
           <h2 class="h-lg">Produtos próprios, feitos para o dia a dia de quem atende.</h2>
           <p class="lead">Além dos serviços, a Mann Systems tem sistemas prontos para o pesque-pague e para o agendamento de serviços.</p>
         </header>
-        <div class="prod-stack reveal" data-stack data-stack-items=":scope > .pa-card">
-          <button type="button" class="pa-toggle" aria-pressed="false" aria-label="Pausar troca automática" title="Pausar troca automática"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="prod-stack reveal" data-stack data-stack-items=":scope > .pa-card" data-stack-nav="#prod-nav">
           <article class="pa-card pa-glass">
           <div>
             <span class="pa-eyebrow">Produto Mann Systems</span>
@@ -362,11 +361,11 @@
             <img class="ph-m" src="images/mannstore/hero-celular.webp" alt="Vitrine do Mann Store aberta no celular" width="375" height="812" loading="lazy">
           </div>
         </article>
+        </div>
+        <div class="prod-nav" id="prod-nav" role="group" aria-label="Controles do carrossel de produtos">
           <button type="button" class="pa-arrow pa-prev" aria-label="Produto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="pa-toggle" aria-pressed="false" aria-label="Pausar troca automática" title="Pausar troca automática"><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           <button type="button" class="pa-arrow pa-next" aria-label="Próximo produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-          <div class="pa-ctrl">
-            <div class="pa-dots" aria-hidden="true"></div>
-          </div>
         </div>
       </div>
     </section>
