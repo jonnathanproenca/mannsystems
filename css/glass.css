@@ -246,3 +246,33 @@ body.is-loading .h-xl .ln>span,body.is-loading .hero-p,body.is-loading .hero-cta
 .steps li:nth-child(4) .n{border-color:var(--ink)}
 .steps li:hover .n{color:var(--on-navy)}
 .steps-line{background:var(--line)}
+
+/* celular: navbar, etiqueta do hero, botão do WhatsApp e banner de cookies compactos */
+@media (max-width:560px){
+  .nav{left:10px;right:10px}
+  .nav-in{height:60px;padding:0 8px 0 10px;gap:6px}
+  .brand{gap:8px;min-width:0}
+  .brand img{width:28px;height:28px}
+  .brand span{font-size:.92rem}
+  .brand em{display:none}
+  .nav-actions{gap:6px;flex:none}
+  .theme-switch{padding:2px}
+  .theme-opt{width:26px;height:26px}
+  .theme-opt svg{width:14px;height:14px}
+  .burger{width:36px;height:36px}
+  .burger span{left:10px;right:10px}
+  .stage-tag{width:max-content;max-width:86vw;font-size:.8rem;padding:8px 14px}
+  .wa-fab{width:52px;height:52px}
+  .wa-fab::after{display:none}
+  .wa-fab svg{width:26px;height:26px}
+  .cookie{padding:12px 14px 12px;gap:8px;bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 66px);left:10px;width:calc(100% - 20px)}
+  .cookie strong{font-size:.92rem}
+  .cookie p{font-size:.82rem;line-height:1.4;margin-top:2px}
+  .cookie-btns{gap:8px}
+  .cookie-btns .btn{padding:9px 12px;font-size:.88rem}
+}
+@media (max-width:560px){
+  .pa-card{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr)}
+  .pa-card>*{min-width:0}
+  .prod-stack{overflow-x:hidden}
+}
