@@ -257,7 +257,6 @@
       if (!n) return 'Digite o seu telefone com DDD.';
       return n.length < 10 ? 'Faltam números. Use DDD e telefone, como (11) 96081-7141.' : '';
     },
-    'f-assunto': function (v) { return v ? '' : 'Escolha o que você procura.'; },
     'f-msg': function (v) { return v.trim().length < 10 ? 'Conte um pouco mais sobre o que você precisa (mínimo de 10 caracteres).' : ''; }
   };
   var ids = Object.keys(rules);
@@ -292,13 +291,13 @@
       $('#' + first).focus(); return;
     }
     var n = $('#f-name').value.trim(), m = $('#f-email').value.trim(), t = tel.value.trim(), msg = $('#f-msg').value.trim();
-    var assunto = $('#f-assunto').value, interesse = $('#f-interesse').value;
-    var text = 'Olá, sou ' + n + '.\n\nAssunto: ' + assunto + (interesse ? '\nInteresse: ' + interesse : '') + '\n\n' + msg + '\n\nE-mail: ' + m + '\nTelefone: ' + t;
+    var interesse = $('#f-interesse').value;
+    var text = 'Olá, sou ' + n + '.\n\n' + (interesse ? 'Interesse: ' + interesse + '\n\n' : '') + msg + '\n\nE-mail: ' + m + '\nTelefone: ' + t;
     var btn = d.activeElement && d.activeElement.type === 'submit' ? d.activeElement : $('button[data-via="' + via + '"]', form);
     setBusy(true, btn);
 
     if (cfg.FORM_ENDPOINT) {
-      fetch(cfg.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ name: n, email: m, telefone: t, assunto: assunto, interesse: interesse, message: msg }) })
+      fetch(cfg.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ name: n, email: m, telefone: t, interesse: interesse, message: msg }) })
         .then(function (r) { if (!r.ok) throw new Error('http'); thanks(); })
         .catch(function () {
           setBusy(false);
