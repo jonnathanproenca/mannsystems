@@ -193,7 +193,7 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .svc-dialog ul{display:grid;gap:10px;margin-top:4px}
 .svc-dialog li{position:relative;padding-left:28px;color:var(--text)}
 .svc-dialog li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
-.svc-cta{margin-top:10px}
+.svc-cta{margin-top:10px;justify-self:center}
 .svc-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
 .svc-close:hover{background:var(--navy);color:var(--on-navy)}
 .link{margin-top:auto;align-self:flex-start;font-weight:600;color:#fff;padding-bottom:3px;border-bottom:2px solid var(--c);transition:gap .3s,padding .3s}
