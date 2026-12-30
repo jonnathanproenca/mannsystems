@@ -168,8 +168,6 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .svc-open:focus-visible{outline:2px solid var(--c,var(--ink));outline-offset:6px;border-radius:24px}
 .svc-ic{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:background .35s,transform .35s var(--ease)}
 .svc-ic svg{width:42px;height:42px;color:var(--c);stroke-width:1.6;transition:color .35s}
-.svc-ic--duo,.svc-ic--duo svg{color:var(--ink)}
-.svc-cell.is-on .svc-ic--duo svg{color:var(--ink)}
 .svc-cell.is-on .svc-ic{background:var(--c);transform:scale(1.05)}
 .svc-cell.is-on .svc-ic svg{color:#fff}
 .svc-name{font-family:var(--f-display);font-weight:700;font-size:clamp(1.05rem,1.5vw,1.3rem);letter-spacing:-.01em;color:var(--ink);line-height:1.2;max-width:14ch}
