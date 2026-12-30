@@ -93,10 +93,11 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 :root[data-theme="dark"] .icon-btn .i-sun{display:block}
 :root[data-theme="dark"] .icon-btn .i-moon{display:none}
 .burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);position:relative}
-.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),top .3s var(--ease)}
-.burger span:first-child{top:16px}.burger span:last-child{top:24px}
-.burger[aria-expanded="true"] span:first-child{top:20px;transform:rotate(45deg)}
-.burger[aria-expanded="true"] span:last-child{top:20px;transform:rotate(-45deg)}
+.burger span{position:absolute;left:12px;right:12px;top:50%;height:2px;margin-top:-1px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.burger span:nth-child(1){transform:translateY(-7px)}.burger span:nth-child(3){transform:translateY(7px)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:rotate(-45deg)}
 
 /* buttons */
 .btn{--bg:var(--navy);--fg:var(--on-navy);display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:600;font-size:1rem;background:var(--bg);color:var(--fg);border:1px solid transparent;position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
