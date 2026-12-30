@@ -175,9 +175,7 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .svc-panels{--tx:50%}
 .svc-info{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-content:center;padding:34px 40px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .svc-info.is-on{opacity:1;visibility:visible}
-.svc-panels::before,.svc-panels::after{content:"";position:absolute;left:var(--tx);transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;pointer-events:none;z-index:2;transition:left .45s var(--ease)}
-.svc-panels::before{top:-15px;border-bottom:15px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.svc-panels::after{top:-13px;border-bottom:13px solid var(--surface)}
+.svc-panels::after{content:"";position:absolute;left:var(--tx);top:-13px;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:14px solid var(--surface);pointer-events:none;z-index:2;transition:left .45s var(--ease)}
 .svc-info p{font-size:1.15rem;color:var(--muted);max-width:38ch}
 .svc-info ul{display:grid;gap:10px}
 .svc-info li{position:relative;padding-left:28px;color:var(--text)}
