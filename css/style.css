@@ -162,26 +162,31 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .reveal.vis{opacity:1;transform:none}
 
 
-/* serviços: cartão com ícone e nome; detalhes no diálogo */
-.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.svc{position:relative;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:border-color .4s,transform .4s var(--ease)}
-.svc::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
-.svc:hover,.svc:focus-within{border-color:var(--c);transform:translateY(-3px)}
-.svc-open{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;padding:40px 40px 36px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.svc-open:focus-visible{outline:2px solid var(--c);outline-offset:-6px;border-radius:24px}
-.svc-ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:10px;transition:transform .4s var(--ease)}
-.svc-ic svg{width:36px;height:36px;color:var(--c);stroke-width:1.6}
-.svc:hover .svc-ic{transform:scale(1.06) rotate(-3deg)}
-.svc-name{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,2.4vw,2.1rem);letter-spacing:-.02em;color:var(--ink);line-height:1.1}
-.svc-teaser{font-size:1.1rem;color:var(--muted);max-width:40ch;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s}
-.svc:hover .svc-teaser,.svc-open:focus-visible .svc-teaser{max-height:5em;opacity:1}
-.svc-more{margin-top:6px;font-weight:600;color:var(--ink);border-bottom:2px solid var(--c);padding-bottom:3px;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s var(--ease)}
-.svc:hover .svc-more,.svc-open:focus-visible .svc-more{opacity:1;transform:none}
+/* serviços: linha de 4 ícones; detalhes abaixo no hover; diálogo no clique */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc-open{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;padding:12px 8px 8px;background:none;border:0;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.svc-open:focus-visible{outline:2px solid var(--c,var(--ink));outline-offset:6px;border-radius:24px}
+.svc-ic{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:background .35s,transform .35s var(--ease)}
+.svc-ic svg{width:42px;height:42px;color:var(--c);stroke-width:1.6;transition:color .35s}
+.svc-open:is(:hover,:focus-visible) .svc-ic{background:var(--c);transform:scale(1.05)}
+.svc-open:is(:hover,:focus-visible) .svc-ic svg{color:#fff}
+.svc-name{font-family:var(--f-display);font-weight:700;font-size:clamp(1.05rem,1.5vw,1.3rem);letter-spacing:-.01em;color:var(--ink);line-height:1.2;max-width:14ch}
+.svc-panels{position:relative;min-height:190px;margin-top:28px}
+.svc-info{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-content:center;padding:34px 40px;border-radius:24px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.svc-info p{font-size:1.15rem;color:var(--muted);max-width:38ch}
+.svc-info ul{display:grid;gap:10px}
+.svc-info li{position:relative;padding-left:28px;color:var(--text)}
+.svc-info li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
+.svc-row:has(#s1:is(:hover,:focus)) .svc-info[data-i="1"],
+.svc-row:has(#s2:is(:hover,:focus)) .svc-info[data-i="2"],
+.svc-row:has(#s3:is(:hover,:focus)) .svc-info[data-i="3"],
+.svc-row:has(#s4:is(:hover,:focus)) .svc-info[data-i="4"]{opacity:1;visibility:visible}
 .svc-dialog{margin:auto;border:0;border-radius:26px;padding:0;width:min(580px,92vw);max-width:92vw;background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
 .svc-dialog[open]{animation:swap .45s var(--ease)}
 .svc-dialog::backdrop{background:rgba(10,10,12,.6);backdrop-filter:blur(4px)}
 .svc-dialog-in{position:relative;display:grid;gap:14px;padding:44px 44px 40px;justify-items:start}
-.svc-dialog .svc-ic{margin-bottom:6px}
+.svc-dialog .svc-ic{width:80px;height:80px;margin:0 0 6px}
+.svc-dialog .svc-ic svg{width:34px;height:34px}
 .svc-dialog h3{font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);letter-spacing:-.02em;color:var(--ink)}
 .svc-dialog p{font-size:1.1rem;color:var(--muted)}
 .svc-dialog ul{display:grid;gap:10px;margin-top:4px}
@@ -190,7 +195,6 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .svc-cta{margin-top:10px}
 .svc-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
 .svc-close:hover{background:var(--navy);color:var(--on-navy)}
-@media (hover:none){.svc-teaser{max-height:5em;opacity:1}.svc-more{opacity:1;transform:none}}
 .link{margin-top:auto;align-self:flex-start;font-weight:600;color:#fff;padding-bottom:3px;border-bottom:2px solid var(--c);transition:gap .3s,padding .3s}
 .link:hover{padding-right:8px}
 
@@ -317,13 +321,19 @@ svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stro
   .menu a{padding:14px 16px;font-size:1.05rem}
   .burger{display:block}
   .nav .btn-wa{display:none}
-  .svc-grid{grid-template-columns:1fr}
-  .svc-open{padding:30px 26px 28px}
+  .svc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .svc-ic{width:80px;height:80px}
+  .svc-ic svg{width:32px;height:32px}
+  .svc-info{grid-template-columns:1fr;gap:14px;padding:26px 24px}
+  .svc-panels{min-height:260px}
   .svc-dialog-in{padding:36px 26px 30px}
   .link{margin-top:12px}
 }
 @media (max-width:560px){
   body{font-size:16px}
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .svc-ic{width:86px;height:86px}
+  .svc-open{gap:14px}
   .steps{grid-template-columns:1fr}
   .stage-tag{white-space:normal;text-align:center;width:90%}
   .tab-list button svg{display:none}
