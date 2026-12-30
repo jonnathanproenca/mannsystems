@@ -13,7 +13,7 @@ body{background:var(--paper)}
 @keyframes drift3{to{transform:translate(-18vmax,-8vmax) scale(1.2)}}
 
 /* utilitário de vidro */
-.nav-in,.hero-facts li,.stage-tag,.marquee,.acc-item,.steps .n,.ph,.tab-list button,.tab-panels,.chips li,.info svg,.social a,.form,.foot,.icon-btn,.btn-ghost{
+.nav-in,.hero-facts li,.stage-tag,.marquee,.svc,.steps .n,.ph,.tab-list button,.tab-panels,.chips li,.info svg,.social a,.form,.foot,.icon-btn,.btn-ghost{
   background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--edge)}
 
 /* navegação flutuante */
@@ -47,11 +47,8 @@ body{background:var(--paper)}
 .sec-tint{background:transparent}
 
 /* serviços */
-.acc-item{background:var(--glass)}
-.acc-item::before{height:3px;opacity:.9}
-.acc-item.is-open{background:linear-gradient(160deg,#2A2A31,var(--panel) 70%);border-color:transparent}
-.acc-item.is-open::after{opacity:.9;width:340px;height:340px}
-.acc-item:not(.is-open):hover{background:var(--glass-strong);border-color:var(--c)}
+.svc{background:var(--glass)}
+.svc:hover{background:var(--glass-strong)}
 
 /* método */
 .steps .n{background:var(--glass-strong);border-radius:16px}
@@ -86,11 +83,11 @@ body{background:var(--paper)}
 /* menu mobile */
 @media (max-width:860px){
   .menu{inset:84px 16px auto 16px;border-radius:20px;background:var(--surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--edge)}
-  .acc-item,.acc-item.is-open{box-shadow:var(--edge)}
+  .svc{box-shadow:var(--edge)}
 }
 /* sem suporte a backdrop-filter: fundo sólido legível */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .nav-in,.acc-item,.tab-panels,.form,.ph,.foot,.menu,.tab-list button,.chips li,.stage-tag,.marquee{background:var(--surface)}
+  .nav-in,.svc,.tab-panels,.form,.ph,.foot,.menu,.tab-list button,.chips li,.stage-tag,.marquee{background:var(--surface)}
 }
 @media (prefers-reduced-motion:reduce){.orbs i{animation:none}}
 

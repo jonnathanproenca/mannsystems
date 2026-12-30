@@ -136,23 +136,6 @@
     });
   }
 
-  /* ---------- acordeão de serviços ---------- */
-  var items = $$('.acc-item');
-  function openItem(item) {
-    items.forEach(function (it) {
-      var on = it === item;
-      it.classList.toggle('is-open', on);
-      $('.acc-tab', it).setAttribute('aria-expanded', String(on));
-    });
-  }
-  items.forEach(function (it) {
-    var tab = $('.acc-tab', it);
-    tab.addEventListener('click', function () { openItem(it); });
-    if (window.matchMedia('(hover:hover) and (min-width:861px)').matches) {
-      it.addEventListener('mouseenter', function () { if (!it.classList.contains('is-open')) openItem(it); });
-    }
-  });
-
   /* ---------- abas missão / visão / valores ---------- */
   var tabs = $$('[role="tab"]'), panels = $$('[role="tabpanel"]');
   function selectTab(t, focus) {
