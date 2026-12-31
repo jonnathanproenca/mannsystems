@@ -1,6 +1,8 @@
 /* ===== PesqApp: seção na home + página do produto ===== */
 .pa-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
 .pa-eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+:root[data-theme="light"] .pa-eyebrow{color:#8A6A2C}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pa-eyebrow{color:#8A6A2C}}
 .pa-glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px}
 @supports not (backdrop-filter:blur(1px)){.pa-glass{background:rgba(23,23,27,.9)}}
 

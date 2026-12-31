@@ -58,7 +58,7 @@
     #gal.sem-snap{scroll-snap-type:none!important}
     #gal button{flex:none;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:#0b1448;cursor:pointer;-webkit-user-drag:none}
     #gal img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-    #gal .mg-legenda{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,9,32,.85));color:#fff;font-size:.95rem;text-align:center;pointer-events:none}
+    #gal .mg-legenda{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,9,32,.85));color:var(--ink);font-size:.95rem;text-align:center;pointer-events:none}
     #gal button{position:relative}
     .mg-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:56px;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));transition:color .3s}
     .mg-arrow:hover,.mg-arrow:focus-visible{color:#FD9644}
@@ -75,22 +75,22 @@
     .pa-plano-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
     .pa-plano-preco{margin:0;font-family:var(--f-display,inherit);font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1}
     .pa-plano-preco span{font-size:16px;font-weight:500}
-    .pa-plano-nota{margin:0;color:#e4e9f7;font-size:.95rem;max-width:30ch}
+    .pa-plano-nota{margin:0;color:var(--text);font-size:.95rem;max-width:30ch}
     .pa-grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}
-    .pa-grupo{padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(5,9,32,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-    .pa-grupo h4{margin:0 0 10px;font-size:1rem;color:#fff}
+    .pa-grupo{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--glass-strong);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    .pa-grupo h4{margin:0 0 10px;font-size:1rem;color:var(--ink)}
     .pa-grupo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-    .pa-grupo li{display:flex;gap:8px;font-size:.95rem;line-height:1.35;color:#e4e9f7}
+    .pa-grupo li{display:flex;gap:8px;font-size:.95rem;line-height:1.35;color:var(--text)}
     .pa-grupo li::before{content:"✓";color:#FD9644;font-weight:700}
-    .pa-plano-obs{margin:14px 0 0;font-size:.85rem;color:#c9d2ea;line-height:1.4}
-    .pa-sim{margin-top:20px;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(5,9,32,.62)}
-    .pa-sim-t{margin:0 0 10px;font-weight:700;color:#fff}
-    .pa-sim-l{display:block;color:#e4e9f7;font-size:.95rem}
+    .pa-plano-obs{margin:14px 0 0;font-size:.85rem;color:var(--muted);line-height:1.4}
+    .pa-sim{margin-top:20px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--glass-strong)}
+    .pa-sim-t{margin:0 0 10px;font-weight:700;color:var(--ink)}
+    .pa-sim-l{display:block;color:var(--text);font-size:.95rem}
     .pa-sim input[type=range]{width:100%;margin:8px 0 12px;accent-color:#FD9644}
-    .pa-sim-msgs{margin:0 0 12px;padding-left:18px;color:#e4e9f7;font-size:.9rem;line-height:1.5}
-    .pa-sim-res{margin:0;color:#e4e9f7}
+    .pa-sim-msgs{margin:0 0 12px;padding-left:18px;color:var(--text);font-size:.9rem;line-height:1.5}
+    .pa-sim-res{margin:0;color:var(--text)}
     .pa-sim-res b{color:#FD9644;font-size:1.15rem}
-    .pa-sim-obs{margin:10px 0 0;font-size:.8rem;color:#c9d2ea}
+    .pa-sim-obs{margin:10px 0 0;font-size:.8rem;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -276,20 +276,20 @@
           <table class="cmp-tab" style="width:100%;border-collapse:collapse;font-size:15px;min-width:560px">
             <thead>
               <tr>
-                <th style="text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.18)">&nbsp;</th>
-                <th style="text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.18)">ChamaPró</th>
-                <th style="text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.18)">Booksy</th>
-                <th style="text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.18)">Trinks</th>
+                <th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">&nbsp;</th>
+                <th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">ChamaPró</th>
+                <th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">Booksy</th>
+                <th style="text-align:left;padding:10px;border-bottom:1px solid var(--line)">Trinks</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Mensalidade</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)"><b>R$ 49,90</b></td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">R$ 99,99 + impostos</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">R$ 76 ou R$ 110 (1 a 2 profissionais)*</td></tr>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Agendamento online 24h</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim, pelo app</td></tr>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Lembretes pelo WhatsApp</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">não consta*</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim, cobrado à parte</td></tr>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Lista de espera</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">não consta*</td></tr>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Pacotes de serviços</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td></tr>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Fidelidade e assinaturas</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim, cobrado à parte</td></tr>
-              <tr><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Estoque com baixa automática</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td><td style="padding:10px;border-bottom:1px solid rgba(255,255,255,.1)">Sim</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Mensalidade</td><td style="padding:10px;border-bottom:1px solid var(--line)"><b>R$ 49,90</b></td><td style="padding:10px;border-bottom:1px solid var(--line)">R$ 99,99 + impostos</td><td style="padding:10px;border-bottom:1px solid var(--line)">R$ 76 ou R$ 110 (1 a 2 profissionais)*</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Agendamento online 24h</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim, pelo app</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Lembretes pelo WhatsApp</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">não consta*</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim, cobrado à parte</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Lista de espera</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">não consta*</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Pacotes de serviços</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Fidelidade e assinaturas</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim, cobrado à parte</td></tr>
+              <tr><td style="padding:10px;border-bottom:1px solid var(--line)">Estoque com baixa automática</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td><td style="padding:10px;border-bottom:1px solid var(--line)">Sim</td></tr>
               <tr><td style="padding:10px">Financeiro com repasse aos profissionais</td><td style="padding:10px">Sim</td><td style="padding:10px">não consta*</td><td style="padding:10px">Sim</td></tr>
             </tbody>
           </table>
