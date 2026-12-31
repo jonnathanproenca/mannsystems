@@ -1,8 +1,11 @@
+:root{--accent-text:var(--orange)}
+:root[data-theme="light"]{--accent-text:#8A6A2C}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--accent-text:#8A6A2C}}
 /* ===== PesqApp: seção na home + página do produto ===== */
 .pa-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
 .pa-eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
-:root[data-theme="light"] .pa-eyebrow{color:#8A6A2C}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pa-eyebrow{color:#8A6A2C}}
+.pa-eyebrow{color:var(--accent-text)}
+
 .pa-glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px}
 @supports not (backdrop-filter:blur(1px)){.pa-glass{background:rgba(23,23,27,.9)}}
 
@@ -11,7 +14,7 @@
 .pa-card::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-140px;border-radius:50%;background:var(--orange);opacity:.18;filter:blur(80px);pointer-events:none}
 .pa-card h3{font-family:var(--f-display);font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.035em;line-height:1;color:var(--ink);margin:14px 0 6px}
 .pa-card .pa-tag{font-family:var(--f-display);font-size:clamp(1.05rem,1.6vw,1.2rem);font-weight:500;letter-spacing:-.01em;line-height:1.4;color:var(--text);margin:8px 0 0}
-.pa-card .pa-tag em{font-style:normal;color:var(--orange)}
+.pa-card .pa-tag em{font-style:normal;color:var(--accent-text)}
 .pa-list{display:grid;gap:10px;margin:18px 0 28px}
 .pa-list li{display:flex;gap:12px;align-items:flex-start;color:var(--text)}
 .pa-list li::before{content:"";flex:none;width:8px;height:8px;margin-top:.62em;border-radius:2px;background:linear-gradient(135deg,var(--sky),var(--orange));transform:rotate(45deg)}
@@ -27,10 +30,10 @@
 .pa-hero{padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,80px)}
 .pa-hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
 .pa-hero h1{font-family:var(--f-display);font-size:clamp(2.4rem,5.4vw,4.2rem);letter-spacing:-.04em;line-height:.98;color:var(--ink);margin:16px 0 18px}
-.pa-hero h1 em{font-style:normal;color:var(--orange)}
+.pa-hero h1 em{font-style:normal;color:var(--accent-text)}
 .pa-hero .lead{max-width:52ch}
 .pa-hero .pa-tag{font-family:var(--f-display);font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:500;letter-spacing:-.02em;line-height:1.25;color:var(--text);margin:0 0 18px}
-.pa-hero .pa-tag em{font-style:normal;color:var(--orange)}
+.pa-hero .pa-tag em{font-style:normal;color:var(--accent-text)}
 .pa-hero .pa-cta{margin-top:28px}
 .pa-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .pa-facts li{padding:8px 14px;border-radius:999px;font-size:.88rem;color:var(--text);background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
@@ -41,7 +44,7 @@
 
 .pa-pain{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .pa-pain li{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge)}
-.pa-pain b{display:block;font-family:var(--f-display);font-size:2rem;color:var(--orange);line-height:1;margin-bottom:10px}
+.pa-pain b{display:block;font-family:var(--f-display);font-size:2rem;color:var(--accent-text);line-height:1;margin-bottom:10px}
 .pa-pain h3{font-family:var(--f-display);color:var(--ink);font-size:1.1rem;margin-bottom:6px}
 .pa-pain p{color:var(--muted);font-size:.95rem}
 .pa-one{margin-top:18px;padding:20px 26px;border-radius:20px;background:linear-gradient(135deg,var(--orange),var(--orange));color:#1a0d00;font-family:var(--f-display);font-weight:600;font-size:clamp(1.05rem,2vw,1.35rem);letter-spacing:-.01em}
@@ -150,3 +153,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;padding:2px 7px;bor
   .cmp-tab th,.cmp-tab td{padding:10px 6px!important}
   .cmp-tab td:first-child{width:34%}
 }
+
+/* tema claro: laranja do preço da simulação escurecido para ter contraste */
+:root[data-theme="light"] .pa-sim-res b{color:#B4541C}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .pa-sim-res b{color:#B4541C}}
