@@ -110,7 +110,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;padding:2px 7px;bor
 }
 @media (prefers-reduced-motion:reduce){.pa-shot .win,.pa-shot .ph-m,.pa-f,.pa-gal button{transition:none}}
 
-@media (max-width:620px){.legal-bar .brand span{display:none}.legal-bar-in .btn{white-space:nowrap}.pa-back{display:none}}
+@media (max-width:620px){.legal-bar .brand span{display:none}.legal-bar-in .btn{white-space:nowrap}.pa-back,.legal-bar-in .btn-primary{display:none}}
 
 
 /* Produtos da home: cards alternando em pilha diagonal */
