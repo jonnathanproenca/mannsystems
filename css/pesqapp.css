@@ -8,7 +8,7 @@
 .pa-card{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,56px);overflow:hidden;position:relative}
 .pa-card::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-140px;border-radius:50%;background:var(--orange);opacity:.18;filter:blur(80px);pointer-events:none}
 .pa-card h3{font-family:var(--f-display);font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.035em;line-height:1;color:var(--ink);margin:14px 0 6px}
-.pa-card .pa-tag{font-family:var(--f-display);font-size:clamp(1.1rem,2vw,1.4rem);color:var(--text);margin-bottom:18px}
+.pa-card .pa-tag{font-family:var(--f-display);font-size:clamp(1.05rem,1.6vw,1.2rem);font-weight:500;letter-spacing:-.01em;line-height:1.4;color:var(--text);margin:8px 0 0}
 .pa-card .pa-tag em{font-style:normal;color:var(--orange)}
 .pa-list{display:grid;gap:10px;margin:18px 0 28px}
 .pa-list li{display:flex;gap:12px;align-items:flex-start;color:var(--text)}
@@ -135,7 +135,7 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.82em;padding:2px 7px;bor
   .prod-stack{margin-bottom:24px}
   .prod-stack > .pa-card{padding:26px 20px 28px;border-radius:22px}
   .prod-stack > .pa-card h3{font-size:2.3rem;margin-top:8px}
-  .prod-stack > .pa-card .pa-tag{font-size:1.05rem;margin-bottom:14px}
+  .prod-stack > .pa-card .pa-tag{font-size:1.05rem;margin:8px 0 0}
   .prod-stack > .pa-card .pa-list{gap:10px}
   .prod-stack > .pa-card:not([data-pos="0"]){display:none}
 }
